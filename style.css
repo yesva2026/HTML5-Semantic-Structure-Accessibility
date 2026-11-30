@@ -1,5 +1,56 @@
 
-/* GENERAL SETTINGS */
+/* =====================================
+   1. CSS VARIABLES - LIGHT THEME
+===================================== */
+
+:root {
+    color-scheme: light;
+
+    --primary: #102a43;
+    --accent: #087eaa;
+    --accent-hover: #075d7d;
+    --highlight: #54c5e8;
+
+    --background: #f5f7fb;
+    --surface: #ffffff;
+    --surface-secondary: #e5f1f8;
+
+    --text: #202938;
+    --muted: #536273;
+    --border: #d5dde5;
+
+    --shadow: 0 3px 15px #00000010;
+
+    --container-width: 1200px;
+    --section-padding: 55px 5%;
+}
+
+/* =====================================
+   2. DARK THEME VARIABLES
+===================================== */
+
+body[data-theme="dark"] {
+    color-scheme: dark;
+
+    --primary: #0b1726;
+    --accent: #38bdf8;
+    --accent-hover: #0ea5e9;
+    --highlight: #7dd3fc;
+
+    --background: #111827;
+    --surface: #1f2937;
+    --surface-secondary: #26384b;
+
+    --text: #f1f5f9;
+    --muted: #c0cad6;
+    --border: #475569;
+
+    --shadow: 0 3px 15px #00000035;
+}
+
+/* =====================================
+   3. GENERAL SETTINGS
+===================================== */
 
 * {
     margin: 0;
@@ -13,25 +64,19 @@ html {
 
 body {
     font-family: Arial, sans-serif;
-    background-color: #f5f7fb;
-    color: #202938;
+    background: var(--background);
+    color: var(--text);
     line-height: 1.7;
+    transition: background-color 0.3s, color 0.3s;
 }
 
-/* KEYBOARD ACCESSIBILITY */
-
-.skip-link {
-    position: absolute;
-    top: -100px;
-    left: 10px;
-    background: #102a43;
-    color: white;
-    padding: 12px;
-    z-index: 100;
+img {
+    max-width: 100%;
+    height: auto;
 }
 
-.skip-link:focus {
-    top: 10px;
+a {
+    color: var(--accent);
 }
 
 a:focus-visible,
@@ -42,16 +87,37 @@ textarea:focus-visible {
     outline-offset: 4px;
 }
 
-/* HEADER */
+/* =====================================
+   4. KEYBOARD ACCESSIBILITY
+===================================== */
+
+.skip-link {
+    position: absolute;
+    top: -100px;
+    left: 10px;
+    background: var(--primary);
+    color: white;
+    padding: 12px;
+    z-index: 100;
+}
+
+.skip-link:focus {
+    top: 10px;
+}
+
+/* =====================================
+   5. HEADER - FLEXBOX
+===================================== */
 
 .site-header {
-    background: #102a43;
+    background: var(--primary);
     color: white;
-    padding: 18px 8%;
+    padding: 18px 5%;
+
     display: flex;
+    flex-direction: column;
     justify-content: space-between;
     align-items: center;
-    flex-wrap: wrap;
     gap: 15px;
 }
 
@@ -63,46 +129,56 @@ textarea:focus-visible {
 }
 
 .logo span {
-    color: #54c5e8;
+    color: var(--highlight);
 }
 
 .nav-links {
     display: flex;
-    gap: 25px;
-    list-style: none;
+    justify-content: center;
+    align-items: center;
     flex-wrap: wrap;
+    gap: 12px 20px;
+    list-style: none;
 }
 
 .nav-links a {
     color: white;
     text-decoration: none;
     font-weight: bold;
+    transition: color 0.2s;
 }
 
 .nav-links a:hover,
 .nav-links a[aria-current="page"] {
-    color: #54c5e8;
+    color: var(--highlight);
 }
 
-/* HOME PAGE */
+/* =====================================
+   6. HOME PAGE - CSS GRID
+===================================== */
 
 .hero {
+    max-width: var(--container-width);
+    margin: auto;
     min-height: 500px;
-    padding: 70px 8%;
-    display: flex;
-    justify-content: space-between;
+    padding: 45px 5%;
+
+    display: grid;
+    grid-template-columns: 1fr;
     align-items: center;
-    gap: 40px;
-    flex-wrap: wrap;
+    justify-items: center;
+    gap: 35px;
+
+    text-align: center;
 }
 
 .hero-text {
-    flex: 1;
-    min-width: 280px;
+    width: 100%;
+    min-width: 0;
 }
 
 .welcome {
-    color: #147d9e;
+    color: var(--accent);
     font-weight: bold;
     letter-spacing: 2px;
 }
@@ -110,19 +186,21 @@ textarea:focus-visible {
 .hero h1 {
     font-size: clamp(32px, 5vw, 52px);
     margin: 15px 0;
+    line-height: 1.2;
 }
 
 .hero h1 span {
-    color: #087eaa;
+    color: var(--accent);
 }
 
 .hero h2 {
-    font-size: 23px;
+    font-size: clamp(20px, 3vw, 23px);
     margin-bottom: 15px;
 }
 
 .hero-text > p {
     max-width: 600px;
+    margin: auto;
 }
 
 .profile-container {
@@ -130,25 +208,27 @@ textarea:focus-visible {
 }
 
 .profile-photo {
-    width: 300px;
-    height: 300px;
-    max-width: 100%;
+    width: 220px;
+    height: 220px;
     object-fit: cover;
     border-radius: 50%;
-    border: 6px solid white;
-    box-shadow: 0 5px 25px #00000020;
+    border: 6px solid var(--surface);
+    box-shadow: var(--shadow);
 }
 
 .profile-container figcaption {
     margin-top: 10px;
     font-size: 14px;
-    color: #536273;
+    color: var(--muted);
 }
 
-/* BUTTONS */
+/* =====================================
+   7. BUTTONS - FLEXBOX
+===================================== */
 
 .hero-buttons {
     display: flex;
+    justify-content: center;
     flex-wrap: wrap;
     gap: 15px;
     margin-top: 25px;
@@ -157,53 +237,69 @@ textarea:focus-visible {
 .btn {
     display: inline-block;
     padding: 12px 22px;
-    background: #087eaa;
+    background: var(--accent);
     color: white;
     text-decoration: none;
     border: none;
     border-radius: 6px;
     font-size: 16px;
     cursor: pointer;
+    transition: background-color 0.2s, transform 0.2s;
 }
 
 .btn:hover {
-    background: #075d7d;
+    background: var(--accent-hover);
+    transform: translateY(-2px);
 }
 
 .secondary-btn {
-    background: #102a43;
+    background: var(--primary);
 }
 
-/* SECTIONS AND CARDS */
+/* =====================================
+   8. SECTIONS AND CSS GRID CARDS
+===================================== */
 
 .quick-intro,
 .content-section {
-    padding: 55px 8%;
+    width: 100%;
+    max-width: var(--container-width);
+    margin: auto;
+    padding: var(--section-padding);
 }
 
 .quick-intro > h2,
 .content-section > h2 {
     text-align: center;
     margin-bottom: 30px;
-    font-size: 30px;
+    font-size: clamp(25px, 4vw, 30px);
 }
 
 .cards {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    grid-template-columns: 1fr;
     gap: 22px;
 }
 
 .card {
-    background: white;
+    background: var(--surface);
+    color: var(--text);
     padding: 25px;
+    border: 1px solid var(--border);
     border-radius: 10px;
-    box-shadow: 0 3px 15px #00000010;
+    box-shadow: var(--shadow);
+    min-width: 0;
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 22px #00000018;
 }
 
 .card h2,
 .card h3 {
-    color: #087eaa;
+    color: var(--accent);
     margin-bottom: 12px;
 }
 
@@ -211,17 +307,20 @@ textarea:focus-visible {
     margin-top: 12px;
 }
 
-/* OTHER PAGES */
+/* =====================================
+   9. OTHER PAGES
+===================================== */
 
 .page-heading {
-    background: #e5f1f8;
+    background: var(--surface-secondary);
+    color: var(--text);
     text-align: center;
-    padding: 55px 15px;
+    padding: 45px 5%;
 }
 
 .page-heading h1 {
-    font-size: 36px;
-    color: #102a43;
+    font-size: clamp(28px, 5vw, 36px);
+    color: var(--text);
 }
 
 .interest-list {
@@ -234,19 +333,24 @@ textarea:focus-visible {
     margin-bottom: 12px;
 }
 
-/* CONTACT FORM */
+/* =====================================
+   10. CONTACT FORM
+===================================== */
 
 .contact-section {
+    width: 100%;
     max-width: 650px;
     margin: 45px auto;
     padding: 0 20px;
 }
 
 form {
-    background: white;
-    padding: 30px;
+    background: var(--surface);
+    color: var(--text);
+    padding: 25px;
+    border: 1px solid var(--border);
     border-radius: 10px;
-    box-shadow: 0 3px 15px #00000010;
+    box-shadow: var(--shadow);
 }
 
 fieldset {
@@ -256,13 +360,14 @@ fieldset {
 legend {
     font-size: 25px;
     font-weight: bold;
-    color: #102a43;
+    color: var(--text);
     margin-bottom: 10px;
 }
 
 #required-note {
     margin-bottom: 20px;
     font-size: 14px;
+    color: var(--muted);
 }
 
 .form-group {
@@ -279,54 +384,107 @@ legend {
 .form-group textarea {
     width: 100%;
     padding: 12px;
-    border: 1px solid #778899;
+    border: 1px solid var(--border);
     border-radius: 5px;
     font-size: 16px;
     font-family: inherit;
-    background: white;
-    color: #202938;
+    background: var(--background);
+    color: var(--text);
 }
 
 .form-group textarea {
     resize: vertical;
 }
 
-/* FOOTER */
+/* =====================================
+   11. FOOTER
+===================================== */
 
 .site-footer {
-    background: #102a43;
+    background: var(--primary);
     color: white;
     text-align: center;
     padding: 25px;
     margin-top: 40px;
 }
 
-/* RESPONSIVE DESIGN */
+/* =====================================
+   12. TABLET RESPONSIVE DESIGN
+===================================== */
 
-@media (max-width: 700px) {
+@media (min-width: 600px) {
 
     .site-header {
-        flex-direction: column;
-        text-align: center;
+        flex-direction: row;
     }
 
-    .nav-links {
-        justify-content: center;
-        gap: 15px;
+    .cards {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
     .hero {
-        text-align: center;
-        flex-direction: column-reverse;
+        grid-template-columns: 1fr 250px;
+        text-align: left;
+    }
+
+    .hero-text > p {
+        margin-left: 0;
     }
 
     .hero-buttons {
-        justify-content: center;
+        justify-content: flex-start;
     }
 
     .profile-photo {
-        width: 220px;
-        height: 220px;
+        width: 240px;
+        height: 240px;
+    }
+
+}
+
+/* =====================================
+   13. DESKTOP RESPONSIVE DESIGN
+===================================== */
+
+@media (min-width: 900px) {
+
+    .site-header {
+        padding: 18px 8%;
+    }
+
+    .hero {
+        grid-template-columns: 1fr 350px;
+        padding: 70px 8%;
+    }
+
+    .profile-photo {
+        width: 300px;
+        height: 300px;
+    }
+
+    .cards {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .quick-intro,
+    .content-section {
+        padding: 65px 8%;
+    }
+
+}
+
+/* =====================================
+   14. REDUCED MOTION ACCESSIBILITY
+===================================== */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
     }
 
 }
